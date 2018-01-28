@@ -3,7 +3,7 @@
 
 测试参数可以通过环境变量进行设置，包含有 
 
-- ```port```: mysqld 端口号;
+- ```host``` & ```port``` & ```db```
 - ```threadCount```: 测试使用线程数，默认为 32;
 - ```tableCount```: 测试会从表 lineitem1 ~ lineitem(tableCount - 1) 中随机选取进行CRUD，默认为 100;
 - ```testType```: 本次测试类型，默认为 2, 当下可选的包含有 
