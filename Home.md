@@ -33,7 +33,7 @@ $ port=3306 threadCount=10 tableCount=100 testType=2 ./main
 $ port=3306 ./main another_lineitem.tbl
 ```
 
-注3：使用 search/update 之前，请确认库 tpch, 表 lineitem1 ~ lineitemN 都已经创建, 且表里已经插入了数据；使用 insert 时，请确认库 tpch, 表 lineitem1 ~ lineitemN 都已经创建，且表里没有插入数据。
+注3：使用 search/update 之前，请确认库 tpch, 表 lineitem1 ~ lineitemN 都已经创建，且表里已经插入了数据；使用 insert 时，请确认库 tpch，表 lineitem1 ~ lineitemN 都已经创建，且表里没有插入数据。
 
 
 
