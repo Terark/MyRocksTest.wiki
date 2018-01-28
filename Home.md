@@ -35,5 +35,53 @@ $ port=3306 ./main another_lineitem.tbl
 
 注3：使用 search/update 之前，请确认库 tpch, 表 lineitem1 ~ lineitemN 都已经创建，且表里已经插入了数据；使用 insert 时，请确认库 tpch，表 lineitem1 ~ lineitemN 都已经创建，且表里没有插入数据。
 
+#### 创建数据库和表
+
+注4：以下假设数据库运行在 ```3306``` 端口，测试中使用 ```100``` 张表
+
+手动创建一个名为 ```tpch``` 的数据库：
+```
+mysql> create database tpch;
+```
+
+```
+port=3306 tableCount=100 testType=6 ./main
+```
+将会在 tpch 数据库中创建 100 张 lineitemX 表。
+
+#### 加载数据
+
+```
+port=3306 threadCount=10 tableCount=100 testType=1 ./main
+```
+这里使用 10 个线程往 100 张表中插入数据，最好使用的线程数(threadCount)能够整除表的数量(tableCount)。
+
+#### 随机读测试
+
+```
+port=3306 threadCount=32 tableCount=100 testType=2 ./main
+```
+
+#### 随机 insert 测试
+执行随机 insert 测试前需要创建一个新的数据库 ```tpch_insert```
+```
+mysql> create database tpch_insert;
+```
+
+然后在新的数据库中创建表：
+```
+port=3306 db=tpch_insert tableCount=100 testType=6 ./main
+```
+
+然后执行 insert 测试：
+```
+port=3306 db=tpch_insert threadCount=32 tableCount=100 testType=4 ./main
+```
+
+#### 随机 update 测试
+
+```
+port=3306 threadCount=32 tableCount=100 testType=5 ./main
+```
 
 
