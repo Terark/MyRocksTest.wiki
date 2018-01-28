@@ -17,7 +17,7 @@
 
 ```
 $ make -j4
-$ port=3306 threadCount=10 tableCount=100 testType=2 ./main
+$ port=3306 threadCount=10 tableCount=100 db=tpch testType=2 ./main
 ```
 
 注：本测试程序没有做防御性工作，请勿将参数设置的过大或过小；
