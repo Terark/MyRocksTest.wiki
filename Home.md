@@ -12,7 +12,7 @@
   - 3 (查询性能测试，使用 prepare 语句);
   - 4 (随机单条反复插入```insert```);
   - 5 (随机单条反复更新```update```);
-  - 6 (方便用户建表，在数据库 tpch 下创建 lineitem1 ~ lineitem(tableCount - 1) 张表)
+  - 6 (方便用户建表，在数据库 tpch 下创建 lineitem0 ~ lineitem(tableCount - 1) 张表)
 
 可以按如下方式执行测试
 
