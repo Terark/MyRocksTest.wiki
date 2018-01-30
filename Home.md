@@ -7,18 +7,18 @@
 - ```threadCount```: 测试使用线程数，默认为 32;
 - ```tableCount```: 测试会从表 lineitem1 ~ lineitem(tableCount - 1) 中随机选取进行CRUD，默认为 100;
 - ```testType```: 本次测试类型，默认为 2, 当下可选的包含有 
-  - 1（顺序批量插入```insert```）;
-  - 2（查询性能测试，不使用 prepare 语句）;
-  - 3 (查询性能测试，使用 prepare 语句);
-  - 4 (随机单条反复插入```insert```);
-  - 5 (随机单条反复更新```update```);
-  - 6 (方便用户建表，在数据库 tpch 下创建 lineitem0 ~ lineitem(tableCount - 1) 张表)
+  - InsertBulk（顺序批量插入```insert```）;
+  - Query（查询性能测试，不使用 prepare 语句）;
+  - QueryPrepared (查询性能测试，使用 prepare 语句);
+  - Insert (随机单条反复插入```insert```);
+  - Update (随机单条反复更新```update```);
+  - PrepareTable (方便用户建表，在数据库 tpch 下创建 lineitem0 ~ lineitem(tableCount - 1) 张表)
 
 可以按如下方式执行测试
 
 ```
 $ make -j4
-$ port=3306 threadCount=10 tableCount=100 db=tpch testType=2 ./main
+$ port=3306 threadCount=10 tableCount=100 db=tpch testType=Query ./main
 ```
 
 注：本测试程序没有做防御性工作，请勿将参数设置的过大或过小；
@@ -46,7 +46,7 @@ mysql> create database tpch;
 ```
 
 ```
-port=3306 tableCount=100 testType=6 ./main
+port=3306 tableCount=100 testType=PrepareTable ./main
 ```
 将会在 tpch 数据库中创建 100 张 lineitemX 表。
 
@@ -60,7 +60,7 @@ port=3306 threadCount=10 tableCount=100 testType=1 ./main
 #### 随机读测试
 
 ```
-port=3306 threadCount=32 tableCount=100 testType=2 ./main
+port=3306 threadCount=32 tableCount=100 testType=Query ./main
 ```
 
 #### 随机 insert 测试
@@ -71,18 +71,18 @@ mysql> create database tpch_insert;
 
 然后在新的数据库中创建表：
 ```
-port=3306 db=tpch_insert tableCount=100 testType=6 ./main
+port=3306 db=tpch_insert tableCount=100 testType=PrepareTable ./main
 ```
 
 然后执行 insert 测试：
 ```
-port=3306 db=tpch_insert threadCount=32 tableCount=100 testType=4 ./main
+port=3306 db=tpch_insert threadCount=32 tableCount=100 testType=Insert ./main
 ```
 
 #### 随机 update 测试
 
 ```
-port=3306 threadCount=32 tableCount=100 testType=5 ./main
+port=3306 threadCount=32 tableCount=100 testType=Update ./main
 ```
 
 
